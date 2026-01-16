@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProWrite | Enterprise MD Editor</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+
+    <!-- <div id="preview" class="markdown-body"></div> -->
+    <nav class="toolbar no-print">
+        <div class="brand">MDWrite <span>v1.0</span></div>
+
+        <div class="formatting-bar">
+            <div class="group">
+                <button onclick="insert('h1')" title="Heading 1">H1</button>
+                <button onclick="insert('h2')" title="Heading 2">H2</button>
+                <button onclick="insert('h3')" title="Heading 3">H3</button>
+            </div>
+            <div class="group">
+                <button onclick="insert('bold')" title="Bold"><b>B</b></button>
+                <button onclick="insert('italic')" title="Italic"><i>I</i></button>
+                <button onclick="insert('strike')" title="Strikethrough"><strike>S</strike></button>
+            </div>
+            <div class="group">
+                <button onclick="insert('ul')" title="Unordered List">● List</button>
+                <button onclick="insert('ol')" title="Ordered List">1. List</button>
+                <button onclick="insert('check')" title="Task List">☑ Check</button>
+            </div>
+            <div class="group">
+                <button onclick="insert('link')" title="Insert Link">🔗</button>
+                <button onclick="insert('code-block')" title="Code Block">{}</button>
+                <button onclick="insert('table')" title="Insert Table">⊞ Table</button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="toggleTheme()" class="btn-icon" title="Toggle Theme">🌓</button>
+            <button onclick="showInputModal()" class="btn-icon">Import Swagger</button>
+            <div class="dropdown">
+                <button class="btn-primary">Export As ▼</button>
+                <div class="dropdown-content">
+                    <a href="#" onclick="window.print()">Save PDF</a>
+                    <a href="#" onclick="exportPDF()">PDF Document (.pdf)</a>
+                    <a href="#" onclick="exportImage()">High-Res Image (.png)</a>
+                    <a href="#" onclick="exportMarkdown()">Markdown (.md)</a>
+                    <a href="#" onclick="copyHTML()">Copy HTML</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="editor-container">
+        <section class="pane editor-pane no-print">
+            <div class="pane-header">EDITOR</div>
+            <textarea id="markdown-input" spellcheck="false" placeholder="Type your markdown here..."></textarea>
+        </section>
+
+        <section class="pane viewer-pane">
+            <div class="pane-header no-print">PREVIEW</div>
+            <div id="preview" class="markdown-body"></div>
+        </section>
+    </main>
+
+    <footer class="status-bar no-print">
+        <span id="word-count">Words: 0</span>
+        <span id="char-count">Chars: 0</span>
+        <span class="status-msg">Auto-saved to local storage</span>
+    </footer>
+
+    <!-- Export Preview Modal -->
+    <div id="export-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Preview</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="export-preview-container">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span id="export-info">Format: PDF</span>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button id="confirm-download-btn" class="btn-primary">Download File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swagger Input Modal -->
+    <div id="input-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Input Swagger Documentation Content</h3>
+                <button class="close-btn" onclick="closeInputModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="input-container">
+                    <textarea id="swagger-input" spellcheck="false" placeholder="Type your Swagger documentation here..."></textarea>
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <!-- <span >Format: PDF</span> -->
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeInputModal()">Cancel</button>
+                    <button class="btn-primary" onclick="loadSwagger()">Load Documentation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
